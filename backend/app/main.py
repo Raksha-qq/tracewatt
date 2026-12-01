@@ -9,6 +9,10 @@ from .routers import readings, consumers, cases, feeders, export, alerts, dashbo
 from .services.pipeline import process_queue, queue_reading
 
 app = FastAPI(title="TraceWatt API", version="1.0.0")
+origins = [
+    "http://localhost:5173",
+    "https://tracewatt.vercel.app",
+]
 
 app.add_middleware(
     CORSMiddleware,
