@@ -8,7 +8,10 @@ def _get_database_url():
     return f"sqlite:///{root_db}"
 
 DATABASE_URL = _get_database_url()
-ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "*").split(",")
+ALLOWED_ORIGINS = os.getenv(
+    "ALLOWED_ORIGINS",
+    "http://localhost:5173,https://tracewatt.vercel.app"
+).split(",")
 SEED_ON_START = os.getenv("SEED_ON_START", "false").lower() in ("true", "1", "yes")
 DATA_DIR = os.getenv("DATA_DIR", "./data")
 MODEL_DIR = os.getenv("MODEL_DIR", "./models")
